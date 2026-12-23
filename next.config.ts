@@ -27,7 +27,12 @@ function zoneOrigin(name: string): string | undefined {
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return zones.flatMap(({ path, originEnv }) => {
+    // beforeFiles, not the default afterFiles: on Vercel, afterFiles rewrites
+    // run after this site has turned router prefetch requests into
+    // `.segments/….segment.rsc` paths. The project would then receive the
+    // converted path with the original headers, convert it again, and answer
+    // 404. beforeFiles forwards the request unchanged.
+    const beforeFiles = zones.flatMap(({ path, originEnv }) => {
       const origin = zoneOrigin(originEnv);
       if (!origin) return [];
       return [
@@ -35,6 +40,7 @@ const nextConfig: NextConfig = {
         { source: `${path}/:path+`, destination: `${origin}${path}/:path+` },
       ];
     });
+    return { beforeFiles, afterFiles: [], fallback: [] };
   },
 };
 
