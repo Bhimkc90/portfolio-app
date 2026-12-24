@@ -91,11 +91,12 @@ const projects = [
   },
 
   {
-    title: "Four-Pair Puzzle Solver",
+    title: "Cubilect — Mathematical Grouping Puzzles",
     description:
-      "An algorithmic project exploring valid movements, pair constraints, state transitions, and possible solutions to a complex puzzle.",
-    status: "Research",
-    link: "#",
+      "Think. Leap. Group. Constrained jump grouping puzzles with progressive levels, constructive proofs, and computational research.",
+    status: "In Development",
+    link: "/projects/cubilect",
+    action: "Launch Cubilect",
     tags: ["Algorithms", "Mathematics", "Visualization"],
   },
 
@@ -437,13 +438,17 @@ export default function PortfolioHomepage() {
                 </div>
 
                 {project.link !== "#" ? (
+                  // Projects served under this site (paths starting with "/")
+                  // open in the same tab; a plain <a> because they are
+                  // separate applications. External sites open in a new tab.
                   <a
                     href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(project.link.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
                     className="mt-6 inline-block text-sm font-semibold uppercase tracking-wide text-lime-400 hover:text-lime-300"
                   >
-                    Visit Project →
+                    {`${project.action ?? "Visit Project"} →`}
                   </a>
                 ) : (
                   <span className="mt-6 inline-block text-sm font-semibold uppercase tracking-wide text-zinc-500">
